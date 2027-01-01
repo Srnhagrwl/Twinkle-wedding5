@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Twinkle &amp; Mayank — Wedding Invitation</title>
+  <!-- Google Fonts: Calligraphy & Archival Serif -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Great+Vibes&family=Noto+Serif+Devanagari:wght@400;500;600&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0D0B0A',
+            espresso: '#171311',
+            mahogany: '#221C19',
+            ivory: '#F5EFE6',
+            parchment: '#EDE5D6',
+            champagne: '#D4AF6A',
+            bronze: '#8F713E',
+            gold: {
+              light: '#E3C485',
+              DEFAULT: '#C5A059',
+              dark: '#96763A',
+            },
+            olive: '#4A4235',
+          },
+          fontFamily: {
+            script: ['"Great Vibes"', 'cursive'],
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            hindi: ['"Noto Serif Devanagari"', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --bg-outer: #090807;
+      --bg-canvas: #0D0B0A;
+      --bg-surface: #171311;
+      --bg-surface-alt: #211B18;
+      --text-primary: #F5EFE6;
+      --text-muted: rgba(245, 239, 230, 0.72);
+      --accent-gold: #D4AF6A;
+      --border-gold: rgba(212, 175, 106, 0.28);
+      --dot-a: rgba(212, 175, 106, 0.045);
+      --dot-b: rgba(245, 239, 230, 0.02);
+    }
+
+    html.light-theme {
+      --bg-outer: #E8E0D1;
+      --bg-canvas: #F5F0E6;
+      --bg-surface: #EDE5D6;
+      --bg-surface-alt: #F9F5EC;
+      --text-primary: #4A4235;
+      --text-muted: rgba(74, 66, 53, 0.76);
+      --accent-gold: #9E824C;
+      --border-gold: rgba(158, 130, 76, 0.34);
+      --dot-a: rgba(158, 130, 76, 0.045);
+      --dot-b: rgba(74, 66, 53, 0.025);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-outer);
+    }
+
+    body {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      color: var(--text-primary);
+      background-color: var(--bg-outer);
+      overflow-x: hidden;
+      transition: background-color 0.45s ease, color 0.45s ease;
+    }
+
+    /* Archival Grain Texture */
+    .paper-texture {
+      background-color: var(--bg-canvas);
+      background-image:
+        radial-gradient(var(--dot-a) 1px, transparent 0),
+        radial-gradient(var(--dot-b) 1px, transparent 0);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+      transition: background-color 0.45s ease;
+    }
+
+    .surface-card {
+      background-color: var(--bg-surface);
+      border-color: var(--border-gold);
+      transition: background-color 0.45s ease, border-color 0.45s ease;
+    }
+
+    .surface-alt {
+      background-color: var(--bg-surface-alt);
+      border-color: var(--border-gold);
+      transition: background-color 0.45s ease, border-color 0.45s ease;
+    }
+
+    .text-theme-primary {
+      color: var(--text-primary);
+    }
+
+    .text-theme-muted {
+      color: var(--text-muted);
+    }
+
+    .text-theme-gold {
+      color: var(--accent-gold);
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Scratch Canvas Cursor */
+    .scratch-canvas {
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    /* Hero Scroll Bounce */
+    @keyframes gentleBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(6px); }
+    }
+    .animate-gentle-bounce {
+      animation: gentleBounce 2.4s ease-in-out infinite;
+    }
+
+    /* Subtle Music Pulse */
+    @keyframes soundWave {
+      0%, 100% { transform: scaleY(0.4); }
+      50% { transform: scaleY(1); }
+    }
+    .music-bar {
+      display: inline-block;
+      width: 2.5px;
+      height: 12px;
+      background-color: currentColor;
+      border-radius: 2px;
+      transform-origin: bottom;
+    }
+    .playing .music-bar:nth-child(1) { animation: soundWave 0.9s ease-in-out infinite 0s; }
+    .playing .music-bar:nth-child(2) { animation: soundWave 0.9s ease-in-out infinite 0.25s; }
+    .playing .music-bar:nth-child(3) { animation: soundWave 0.9s ease-in-out infinite 0.45s; }
+    .paused .music-bar { transform: scaleY(0.35); }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #14100E;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #96763A;
+      border-radius: 3px;
+    }
+  </style>
+</head>
+<body class="antialiased flex justify-center min-h-screen">
+
+  <!-- Main Mobile-First Framed Invitation Canvas -->
+  <main class="w-full max-w-[460px] paper-texture shadow-[0_24px_80px_rgba(0,0,0,0.75)] relative overflow-hidden min-h-screen border-x border-champagne/25">
+
+    <!-- Auspicious Top Invocation -->
+    <header class="w-full py-3 px-4 text-center surface-card border-b">
+      <p class="font-hindi text-sm tracking-[0.14em] text-theme-gold font-medium select-none">
+        || श्री गणेशाय नमः ||
+      </p>
+    </header>
+
+    <!-- Floating Corner Controls: Theme Toggle, Language Toggle & Music Play/Pause -->
+    <div class="fixed bottom-6 right-5 z-50 flex flex-col gap-2.5 items-center max-w-[460px]">
+      <!-- Light / Dark Theme Toggle -->
+      <button
+        id="themeToggleBtn"
+        type="button"
+        aria-label="Toggle Light or Dark Theme"
+        title="Switch Theme"
+        class="w-11 h-11 rounded-full surface-card border backdrop-blur-md text-theme-gold shadow-lg flex items-center justify-center hover:bg-champagne hover:text-obsidian transition-all duration-300 active:scale-95"
+      >
+        <!-- Sun icon shown in dark mode -->
+        <svg id="sunIcon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1.5m0 15V21m9-9h-1.5M4.5 12H3m15.364 6.364-1.06-1.06M6.697 6.697l-1.06-1.06m12.727 0-1.06 1.06M6.697 17.303l-1.06 1.06M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+        </svg>
+        <!-- Moon icon shown in light mode -->
+        <svg id="moonIcon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+        </svg>
+      </button>
+
+      <!-- Language Toggle -->
+      <button
+        id="langToggleBtn"
+        type="button"
+        aria-label="Toggle Hindi or English"
+        class="w-11 h-11 rounded-full surface-card border backdrop-blur-md text-theme-gold shadow-lg flex items-center justify-center font-hindi font-semibold text-sm hover:bg-champagne hover:text-obsidian transition-all duration-300 active:scale-95"
+      >
+        हिं
+      </button>
+
+      <!-- Ambient Music Button -->
+      <button
+        id="musicToggleBtn"
+        type="button"
+        aria-label="Toggle Ambient Music"
+        class="w-11 h-11 rounded-full bg-champagne/90 backdrop-blur-md border border-gold-light/60 text-obsidian shadow-lg flex items-center justify-center gap-0.5 paused hover:bg-gold-light transition-all duration-300 active:scale-95"
+      >
+        <span class="music-bar"></span>
+        <span class="music-bar"></span>
+        <span class="music-bar"></span>
+      </button>
+    </div>
+
+    <!-- ==========================================
+         1. HERO SECTION
+    =========================================== -->
+    <section id="hero" class="relative min-h-screen flex flex-col justify-between overflow-hidden">
+      <!-- Midnight Royal Palace & Lakeside SVG Backdrop -->
+      <div class="absolute inset-0 z-0">
+        <svg viewBox="0 0 460 920" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
+          <defs>
+            <linearGradient id="midnightSky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#090A10" />
+              <stop offset="30%" stop-color="#171C2B" />
+              <stop offset="56%" stop-color="#35313D" />
+              <stop offset="74%" stop-color="#6B5644" />
+              <stop offset="88%" stop-color="#1D1612" />
+              <stop offset="100%" stop-color="#0D0B0A" />
+            </linearGradient>
+            <linearGradient id="darkLakeGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#121622" stop-opacity="0.96" />
+              <stop offset="45%" stop-color="#251F24" stop-opacity="0.92" />
+              <stop offset="100%" stop-color="#0D0B0A" stop-opacity="0.99" />
+            </linearGradient>
+            <radialGradient id="amberMoonGlow" cx="50%" cy="35%" r="36%">
+              <stop offset="0%" stop-color="#E5BE75" stop-opacity="0.28" />
+              <stop offset="100%" stop-color="#E5BE75" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+
+          <!-- Sky -->
+          <rect width="460" height="920" fill="url(#midnightSky)" />
+          <rect width="460" height="540" fill="url(#amberMoonGlow)" />
+
+          <!-- Subtle Stars -->
+          <g fill="#F5EFE6" opacity="0.72">
+            <circle cx="90" cy="110" r="1.2" />
+            <circle cx="145" cy="70" r="0.9" />
+            <circle cx="315" cy="88" r="1.3" />
+            <circle cx="370" cy="130" r="1" />
+            <circle cx="215" cy="60" r="0.8" />
+            <circle cx="60" cy="180" r="0.9" />
+            <circle cx="400" cy="195" r="1.1" />
+          </g>
+
+          <!-- Distant Royal Hills -->
+          <path d="M0 530 Q90 480 180 510 T360 495 T460 520 L460 580 L0 580 Z" fill="#13121A" opacity="0.85" />
+
+          <!-- Distant Palace Silhouette -->
+          <g fill="#0C0B10" opacity="0.95">
+            <rect x="35" y="495" width="390" height="55" />
+            <path d="M55 495 Q75 450 95 495 Z" />
+            <rect x="73" y="458" width="4" height="10" />
+            <path d="M110 495 Q122 470 134 495 Z" />
+            <path d="M190 495 Q230 420 270 495 Z" />
+            <rect x="228" y="432" width="4" height="16" />
+            <circle cx="230" cy="430" r="3" fill="#D4AF6A" />
+            <path d="M155 495 Q170 462 185 495 Z" />
+            <path d="M275 495 Q290 462 305 495 Z" />
+            <path d="M326 495 Q338 470 350 495 Z" />
+            <path d="M365 495 Q385 450 405 495 Z" />
+            <rect x="383" y="458" width="4" height="10" />
+          </g>
+
+          <!-- Warm Palace Window Lights -->
+          <g fill="#E8C278" opacity="0.9">
+            <rect x="70" y="512" width="5" height="9" rx="2.5" />
+            <rect x="85" y="512" width="5" height="9" rx="2.5" />
+            <rect x="118" y="512" width="5" height="9" rx="2.5" />
+            <rect x="165" y="512" width="5" height="9" rx="2.5" />
+            <rect x="210" y="512" width="6" height="11" rx="3" />
+            <rect x="227" y="508" width="6" height="15" rx="3" />
+            <rect x="244" y="512" width="6" height="11" rx="3" />
+            <rect x="288" y="512" width="5" height="9" rx="2.5" />
+            <rect x="335" y="512" width="5" height="9" rx="2.5" />
+            <rect x="372" y="512" width="5" height="9" rx="2.5" />
+            <rect x="388" y="512" width="5" height="9" rx="2.5" />
+          </g>
+
+          <!-- Reflective Lake Water -->
+          <rect x="0" y="548" width="460" height="230" fill="url(#darkLakeGrad)" />
+          <g fill="#D4AF6A" opacity="0.26">
+            <rect x="68" y="562" width="12" height="2" rx="1" />
+            <rect x="210" y="565" width="38" height="2.5" rx="1" />
+            <rect x="200" y="578" width="58" height="2" rx="1" />
+            <rect x="216" y="592" width="28" height="1.8" rx="1" />
+            <rect x="370" y="562" width="16" height="2" rx="1" />
+          </g>
+
+          <!-- Foreground Marble Balcony Balustrade -->
+          <rect x="0" y="645" width="460" height="14" fill="#2A231E" />
+          <rect x="0" y="659" width="460" height="40" fill="#1E1916" />
+          <g fill="#0E0B0A" opacity="0.72">
+            <rect x="18" y="666" width="18" height="26" rx="9" />
+            <rect x="52" y="666" width="18" height="26" rx="9" />
+            <rect x="86" y="666" width="18" height="26" rx="9" />
+            <rect x="120" y="666" width="18" height="26" rx="9" />
+            <rect x="154" y="666" width="18" height="26" rx="9" />
+            <rect x="188" y="666" width="18" height="26" rx="9" />
+            <rect x="222" y="666" width="18" height="26" rx="9" />
+            <rect x="256" y="666" width="18" height="26" rx="9" />
+            <rect x="290" y="666" width="18" height="26" rx="9" />
+            <rect x="324" y="666" width="18" height="26" rx="9" />
+            <rect x="358" y="666" width="18" height="26" rx="9" />
+            <rect x="392" y="666" width="18" height="26" rx="9" />
+            <rect x="426" y="666" width="18" height="26" rx="9" />
+          </g>
+
+          <!-- Fade into Obsidian Canvas -->
+          <linearGradient id="darkFloorFade" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1E1814" />
+            <stop offset="55%" stop-color="#13100E" />
+            <stop offset="100%" stop-color="#0D0B0A" />
+          </linearGradient>
+          <rect x="0" y="699" width="460" height="221" fill="url(#darkFloorFade)" />
+
+          <!-- Couple Silhouette at the Balcony -->
+          <g transform="translate(198, 595)">
+            <path d="M18 18 C22 18 26 22 26 28 L34 62 L38 110 L2 110 L6 62 L10 28 C10 22 14 18 18 18 Z" fill="#8C2F39" />
+            <path d="M16 14 C24 14 30 22 31 35 L39 108 L20 108 L18 55 Z" fill="#B5414B" opacity="0.88" />
+            <circle cx="18" cy="18" r="6.5" fill="#4B2E22" />
+            <path d="M12 18 C12 11 24 11 24 18" stroke="#E8CA7A" stroke-width="1.5" fill="none" />
+            <path d="M50 13 C55 13 60 18 61 25 L64 68 L61 110 L38 110 L36 68 L39 25 C40 18 45 13 50 13 Z" fill="#E8DFCE" />
+            <circle cx="50" cy="12" r="7.5" fill="#D4AF6A" />
+            <path d="M44 10 Q50 5 57 11" stroke="#F5E6B8" stroke-width="1.5" fill="none" />
+            <path d="M56 14 L63 40" stroke="#B5924C" stroke-width="3" stroke-linecap="round" />
+          </g>
+        </svg>
+      </div>
+
+      <!-- Ornate Mughal Scalloped Arch Framing Overlay -->
+      <svg viewBox="0 0 460 920" preserveAspectRatio="none" class="absolute inset-0 w-full h-full z-10 pointer-events-none">
+        <path
+          d="M16 900 L16 226 C32 212 48 205 60 186 C74 166 78 145 98 134 C118 123 136 120 152 102 C168 84 176 62 198 53 C214 46 224 33 230 22 C236 33 246 46 262 53 C284 62 292 84 308 102 C324 120 342 123 362 134 C382 145 386 166 400 186 C412 205 428 212 444 226 L444 900"
+          fill="none"
+          stroke="#D4AF6A"
+          stroke-width="1.8"
+          opacity="0.82"
+        />
+        <path
+          d="M24 900 L24 232 C38 219 54 211 66 193 C79 174 83 153 102 142 C121 131 139 128 155 111 C170 94 178 72 200 63 C215 57 224 44 230 34 C236 44 245 57 260 63 C282 72 290 94 305 111 C321 128 339 131 358 142 C377 153 381 174 394 193 C406 211 422 219 436 232 L436 900"
+          fill="none"
+          stroke="#8F713E"
+          stroke-width="0.9"
+          opacity="0.65"
+        />
+      </svg>
+
+      <!-- Hero Text Content -->
+      <div class="relative z-20 pt-28 px-8 text-center">
+        <p data-i18n="heroWelcome" class="text-ivory/90 tracking-[0.22em] uppercase text-xs font-medium mb-4 drop-shadow">
+          Welcome to the wedding of
+        </p>
+        <h1 class="font-script text-[64px] leading-[1.02] text-[#E8C988] drop-shadow-[0_4px_18px_rgba(0,0,0,0.75)]">
+          Twinkle
+        </h1>
+        <p class="font-script text-4xl text-[#D4AF6A] my-1 drop-shadow">&amp;</p>
+        <h1 class="font-script text-[64px] leading-[1.02] text-[#E8C988] drop-shadow-[0_4px_18px_rgba(0,0,0,0.75)]">
+          Mayank
+        </h1>
+
+        <!-- Ornamental Gold Floral Divider -->
+        <div class="flex justify-center mt-5">
+          <svg viewBox="0 0 220 26" class="w-48 h-6">
+            <line x1="10" y1="13" x2="82" y2="13" stroke="#D4AF6A" stroke-width="0.9" opacity="0.85" />
+            <line x1="138" y1="13" x2="210" y2="13" stroke="#D4AF6A" stroke-width="0.9" opacity="0.85" />
+            <path d="M90 13 Q100 5 110 13 Q120 21 130 13" fill="none" stroke="#D4AF6A" stroke-width="1" />
+            <circle cx="110" cy="13" r="4.5" fill="#C5A059" />
+            <circle cx="110" cy="13" r="2" fill="#F5EFE6" />
+            <circle cx="96" cy="13" r="2" fill="#D4AF6A" />
+            <circle cx="124" cy="13" r="2" fill="#D4AF6A" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Scroll Down Indicator -->
+      <div class="relative z-20 pb-10 text-center">
+        <a href="#the-date" class="inline-flex flex-col items-center text-theme-gold hover:text-ivory transition-colors">
+          <span data-i18n="scrollDown" class="font-script text-3xl text-ivory/85 mb-1">Scroll down</span>
+          <svg class="w-5 h-5 text-champagne animate-gentle-bounce" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         2. THE DATE (SCRATCH TO REVEAL)
+    =========================================== -->
+    <section id="the-date" class="py-16 px-6 text-center reveal">
+      <h2 data-i18n="dateTitle" class="font-script text-5xl text-theme-gold mb-1">The Date</h2>
+      <div class="flex justify-center mb-5">
+        <svg viewBox="0 0 220 24" class="w-44 h-6 text-champagne">
+          <line x1="15" y1="12" x2="80" y2="12" stroke="currentColor" stroke-width="0.8" opacity="0.6" />
+          <line x1="140" y1="12" x2="205" y2="12" stroke="currentColor" stroke-width="0.8" opacity="0.6" />
+          <path d="M90 12 Q100 3 110 12 Q120 21 130 12" fill="none" stroke="currentColor" stroke-width="1" />
+          <circle cx="110" cy="12" r="4" fill="#C5A059" />
+          <circle cx="110" cy="12" r="1.7" fill="#F5EFE6" />
+        </svg>
+      </div>
+
+      <p data-i18n="scratchHint" class="text-xs tracking-[0.2em] uppercase text-theme-muted mb-6 flex items-center justify-center gap-2">
+        <span class="text-theme-gold">✦</span>
+        <span>Scratch to reveal the date</span>
+        <span class="text-theme-gold">✦</span>
+      </p>
+
+      <!-- Three Scratch-off Cards -->
+      <div class="grid grid-cols-3 gap-3 max-w-sm mx-auto mb-4">
+        <div class="flex flex-col items-center">
+          <div class="relative w-full aspect-[4/5] rounded-xl border surface-card shadow-inner overflow-hidden flex items-center justify-center">
+            <span class="font-serif text-4xl font-semibold text-theme-primary select-none">4</span>
+            <canvas class="scratch-canvas absolute inset-0 w-full h-full" data-card="day"></canvas>
+          </div>
+          <span data-i18n="labelDay" class="mt-2.5 text-[11px] tracking-[0.2em] uppercase text-theme-muted font-medium">Day</span>
+        </div>
+
+        <div class="flex flex-col items-center">
+          <div class="relative w-full aspect-[4/5] rounded-xl border surface-card shadow-inner overflow-hidden flex items-center justify-center">
+            <span class="font-serif text-xl font-semibold text-theme-primary select-none">February</span>
+            <canvas class="scratch-canvas absolute inset-0 w-full h-full" data-card="month"></canvas>
+          </div>
+          <span data-i18n="labelMonth" class="mt-2.5 text-[11px] tracking-[0.2em] uppercase text-theme-muted font-medium">Month</span>
+        </div>
+
+        <div class="flex flex-col items-center">
+          <div class="relative w-full aspect-[4/5] rounded-xl border surface-card shadow-inner overflow-hidden flex items-center justify-center">
+            <span class="font-serif text-2xl font-semibold text-theme-primary select-none">2027</span>
+            <canvas class="scratch-canvas absolute inset-0 w-full h-full" data-card="year"></canvas>
+          </div>
+          <span data-i18n="labelYear" class="mt-2.5 text-[11px] tracking-[0.2em] uppercase text-theme-muted font-medium">Year</span>
+        </div>
+      </div>
+
+      <button
+        id="revealAllBtn"
+        type="button"
+        class="text-xs text-theme-gold underline underline-offset-4 hover:text-theme-primary transition-colors mb-7"
+      >
+        <span data-i18n="revealAll">Reveal all</span>
+      </button>
+
+      <p data-i18n="weddingDateSummary" class="font-serif text-xl text-theme-primary mb-3">
+        Thursday, from 8:00 pm onwards
+      </p>
+      <button
+        type="button"
+        onclick="downloadICS('wedding')"
+        class="inline-flex items-center gap-1.5 text-sm text-theme-gold border-b border-champagne/60 pb-0.5 hover:text-theme-primary transition-colors"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
+        </svg>
+        <span data-i18n="addToCalendar">Add to calendar</span>
+      </button>
+    </section>
+
+    <!-- ==========================================
+         3. FORMAL INVITATION CARD
+    =========================================== -->
+    <section class="px-5 py-10 reveal">
+      <div class="relative mx-auto max-w-sm pt-16 pb-12 px-8 text-center">
+        <svg viewBox="0 0 360 470" preserveAspectRatio="none" class="absolute inset-0 w-full h-full pointer-events-none">
+          <path
+            d="M14 456 L14 140 C28 128 42 118 52 102 C62 86 72 68 92 60 C112 52 128 48 144 34 C158 22 170 12 180 4 C190 12 202 22 216 34 C232 48 248 52 268 60 C288 68 298 86 308 102 C318 118 332 128 346 140 L346 456 Z"
+            fill="#171311"
+            fill-opacity="0.92"
+            stroke="#C5A059"
+            stroke-width="1.6"
+          />
+          <path
+            d="M22 448 L22 145 C35 134 48 124 58 108 C68 92 77 75 96 67 C115 59 131 55 147 41 C160 30 171 20 180 13 C189 20 200 30 213 41 C229 55 245 59 264 67 C283 75 292 92 302 108 C312 124 325 134 338 145 L338 448 Z"
+            fill="none"
+            stroke="#8F713E"
+            stroke-width="0.9"
+          />
+        </svg>
+
+        <div class="relative z-10 flex flex-col items-center">
+          <!-- Royal Circular Monogram Crest: TM (Slate-Blue & Champagne Accent) -->
+          <div class="w-20 h-20 rounded-full border-2 border-[#7E92A8] flex items-center justify-center mb-6 bg-obsidian shadow-lg relative">
+            <div class="w-[70px] h-[70px] rounded-full border border-champagne/55 flex items-center justify-center">
+              <span class="font-serif text-3xl tracking-tight text-[#D4AF6A] font-semibold select-none">TM</span>
+            </div>
+          </div>
+
+          <p data-i18n="inviteLine" class="font-serif italic text-lg text-ivory/85 leading-relaxed mb-5 max-w-[230px]">
+            Together with our families, we invite you to our wedding
+          </p>
+
+          <h3 class="font-script text-[52px] leading-none text-[#E8C988]">Twinkle</h3>
+          <p data-i18n="withWord" class="font-serif italic text-lg text-ivory/70 my-1">with</p>
+          <h3 class="font-script text-[52px] leading-none text-[#E8C988] mb-6">Mayank</h3>
+
+          <div class="w-24 h-px bg-champagne/40 mb-4"></div>
+          <p data-i18n="inviteDate" class="font-serif text-base tracking-[0.12em] uppercase text-ivory font-medium">
+            Thursday, 4 February 2027
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         4. THE CELEBRATIONS (ITINERARY)
+    =========================================== -->
+    <section id="celebrations" class="py-14 px-5 reveal">
+      <div class="text-center mb-10">
+        <h2 data-i18n="celebrationsTitle" class="font-script text-5xl text-theme-gold mb-1">The celebrations</h2>
+        <div class="flex justify-center">
+          <svg viewBox="0 0 220 24" class="w-44 h-6 text-champagne">
+            <line x1="15" y1="12" x2="80" y2="12" stroke="currentColor" stroke-width="0.8" opacity="0.6" />
+            <line x1="140" y1="12" x2="205" y2="12" stroke="currentColor" stroke-width="0.8" opacity="0.6" />
+            <path d="M90 12 Q100 3 110 12 Q120 21 130 12" fill="none" stroke="currentColor" stroke-width="1" />
+            <circle cx="110" cy="12" r="4" fill="#C5A059" />
+            <circle cx="110" cy="12" r="1.7" fill="#F5EFE6" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="relative">
+        <div class="absolute left-1/2 top-4 bottom-4 w-px bg-champagne/30 -translate-x-1/2"></div>
+
+        <!-- Event 1: HALDI -->
+        <div class="relative grid grid-cols-2 gap-4 items-center mb-14 reveal">
+          <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-3 h-3 rotate-45 border border-champagne bg-obsidian z-10"></div>
+
+          <div class="pr-3 flex justify-center">
+            <svg viewBox="0 0 150 130" class="w-36 h-32">
+              <circle cx="32" cy="70" r="10" fill="#E69119" />
+              <circle cx="32" cy="70" r="6" fill="#F7BE2C" />
+              <circle cx="118" cy="72" r="9" fill="#D97E14" />
+              <circle cx="118" cy="72" r="5" fill="#F5B425" />
+              <circle cx="46" cy="52" r="7" fill="#F5B425" />
+              <ellipse cx="26" cy="84" rx="14" ry="6" transform="rotate(-25 26 84)" fill="#6C7D47" />
+              <ellipse cx="122" cy="86" rx="13" ry="5" transform="rotate(25 122 86)" fill="#6C7D47" />
+              <ellipse cx="75" cy="96" rx="58" ry="16" fill="#C9A863" />
+              <ellipse cx="75" cy="92" rx="54" ry="13" fill="#DEC484" />
+              <ellipse cx="75" cy="92" rx="46" ry="9" fill="#96763A" />
+              <path d="M44 76 Q75 104 106 76 Z" fill="#C9A863" />
+              <ellipse cx="75" cy="76" rx="31" ry="8" fill="#E8D298" />
+              <path d="M47 76 Q75 34 103 76 Z" fill="#E8B923" />
+              <path d="M55 76 Q75 44 95 76 Z" fill="#F4CC3B" opacity="0.85" />
+              <circle cx="62" cy="88" r="3" fill="#B84A52" />
+              <circle cx="92" cy="86" r="2.8" fill="#C85D66" />
+              <circle cx="75" cy="52" r="2.2" fill="#FFF0A8" opacity="0.85" />
+              <path d="M22 92 Q32 102 42 92 Z" fill="#C9A863" />
+              <ellipse cx="32" cy="92" rx="10" ry="3" fill="#B84A52" />
+            </svg>
+          </div>
+
+          <div class="pl-3 text-left">
+            <p class="text-[11px] tracking-[0.18em] uppercase text-theme-gold font-semibold">Mon, 1 Feb</p>
+            <p class="font-script text-3xl text-theme-primary leading-tight mt-0.5">12:00 pm</p>
+            <h3 data-i18n="haldiTitle" class="font-serif text-2xl font-semibold text-theme-primary mt-1">Haldi</h3>
+            <p class="font-hindi text-sm text-theme-gold mb-1.5">हल्दी</p>
+            <p class="text-xs text-theme-muted leading-snug mb-2">Golf Garden, Agra</p>
+            <div class="flex flex-wrap gap-x-3 gap-y-1">
+              <button type="button" onclick="downloadICS('haldi')" class="text-[11px] text-theme-gold underline underline-offset-2 hover:text-theme-primary">
+                <span data-i18n="addToCalendar">Add to calendar</span>
+              </button>
+              <a href="https://maps.google.com/?q=Golf+Garden,+Agra" target="_blank" rel="noopener noreferrer" class="text-[11px] text-theme-muted underline underline-offset-2 hover:text-theme-gold">
+                <span data-i18n="viewMap">Map</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Event 2: LAGAN -->
+        <div class="relative grid grid-cols-2 gap-4 items-center mb-14 reveal">
+          <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-3 h-3 rotate-45 border border-champagne bg-obsidian z-10"></div>
+
+          <div class="pr-3 text-right">
+            <p class="text-[11px] tracking-[0.18em] uppercase text-theme-gold font-semibold">Tue, 2 Feb</p>
+            <p class="font-script text-3xl text-theme-primary leading-tight mt-0.5">4:00 pm</p>
+            <h3 data-i18n="laganTitle" class="font-serif text-2xl font-semibold text-theme-primary mt-1">Lagan</h3>
+            <p class="font-hindi text-sm text-theme-gold mb-1.5">लगन</p>
+            <p class="text-xs text-theme-muted leading-snug mb-2">Flat No. B106, GG Puram Colony, Kamla Nagar, Agra</p>
+            <div class="flex flex-wrap justify-end gap-x-3 gap-y-1">
+              <button type="button" onclick="downloadICS('lagan')" class="text-[11px] text-theme-gold underline underline-offset-2 hover:text-theme-primary">
+                <span data-i18n="addToCalendar">Add to calendar</span>
+              </button>
+              <a href="https://maps.google.com/?q=GG+Puram+Colony,+Kamla+Nagar,+Agra" target="_blank" rel="noopener noreferrer" class="text-[11px] text-theme-muted underline underline-offset-2 hover:text-theme-gold">
+                <span data-i18n="viewMap">Map</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="pl-3 flex justify-center">
+            <svg viewBox="0 0 150 130" class="w-36 h-32">
+              <ellipse cx="75" cy="100" rx="56" ry="15" fill="#C9A863" />
+              <ellipse cx="75" cy="96" rx="50" ry="12" fill="#E5CE95" />
+              <ellipse cx="75" cy="96" rx="42" ry="8" fill="#96763A" />
+              <path d="M75 56 C55 40 42 42 40 58 C54 56 66 60 75 62 Z" fill="#5D7340" />
+              <path d="M75 56 C95 40 108 42 110 58 C96 56 84 60 75 62 Z" fill="#6F864E" />
+              <path d="M62 54 C54 32 62 28 70 46 Z" fill="#7C9458" />
+              <path d="M88 54 C96 32 88 28 80 46 Z" fill="#5D7340" />
+              <ellipse cx="75" cy="40" rx="14" ry="16" fill="#7E4F31" />
+              <path d="M66 30 Q75 40 84 30" stroke="#A66D46" stroke-width="1.5" fill="none" />
+              <path d="M52 76 C48 64 56 54 62 54 L88 54 C94 54 102 64 98 76 C96 92 86 96 75 96 C64 96 54 92 52 76 Z" fill="#D1AE62" />
+              <path d="M58 66 Q75 74 92 66" stroke="#8F713E" stroke-width="1.2" fill="none" />
+              <rect x="61" y="55" width="28" height="4" rx="2" fill="#A62C37" />
+              <circle cx="38" cy="94" r="6" fill="#A62C37" />
+              <circle cx="112" cy="94" r="6" fill="#F4ECDA" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Event 3: WEDDING -->
+        <div class="relative grid grid-cols-2 gap-4 items-center reveal">
+          <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-3 h-3 rotate-45 border border-champagne bg-obsidian z-10"></div>
+
+          <div class="pr-3 flex justify-center">
+            <svg viewBox="0 0 150 135" class="w-36 h-32">
+              <rect x="18" y="108" width="114" height="10" rx="2" fill="#C9A863" />
+              <rect x="24" y="104" width="102" height="5" fill="#E3C88C" />
+              <rect x="28" y="48" width="7" height="56" fill="#B5924C" />
+              <rect x="115" y="48" width="7" height="56" fill="#B5924C" />
+              <rect x="46" y="52" width="5" height="52" fill="#D6BA7C" opacity="0.7" />
+              <rect x="99" y="52" width="5" height="52" fill="#D6BA7C" opacity="0.7" />
+              <path d="M16 48 Q75 10 134 48 Z" fill="#9E313B" />
+              <path d="M22 48 Q75 18 128 48 Z" fill="#B83E49" />
+              <circle cx="75" cy="18" r="5" fill="#D4B05D" />
+              <path d="M75 13 L75 7" stroke="#D4B05D" stroke-width="2" />
+              <path d="M28 50 Q52 66 75 50 Q98 66 122 50" fill="none" stroke="#F4C430" stroke-width="4" stroke-dasharray="4 2" />
+              <path d="M28 54 Q52 70 75 54 Q98 70 122 54" fill="none" stroke="#E07A5F" stroke-width="2.5" stroke-dasharray="3 3" />
+              <rect x="63" y="94" width="24" height="10" fill="#8C6D32" />
+              <path d="M75 76 Q83 86 78 94 Q75 90 72 94 Q67 86 75 76 Z" fill="#F29F05" />
+              <path d="M75 82 Q79 88 75 94 Q71 88 75 82 Z" fill="#F7DA68" />
+              <rect x="38" y="88" width="16" height="16" rx="2" fill="#9E313B" />
+              <rect x="96" y="88" width="16" height="16" rx="2" fill="#9E313B" />
+            </svg>
+          </div>
+
+          <div class="pl-3 text-left">
+            <p class="text-[11px] tracking-[0.18em] uppercase text-theme-gold font-semibold">Thu, 4 Feb</p>
+            <p class="font-script text-3xl text-theme-primary leading-tight mt-0.5">8:00 pm</p>
+            <p class="text-[11px] text-theme-muted italic -mt-0.5 mb-1">onwards</p>
+            <h3 data-i18n="weddingTitle" class="font-serif text-2xl font-semibold text-theme-primary">Wedding</h3>
+            <p class="font-hindi text-sm text-theme-gold mb-1.5">विवाह</p>
+            <p class="text-xs text-theme-muted leading-snug mb-2">Maharaja Agrasen, Loha Mandi, Agra</p>
+            <div class="flex flex-wrap gap-x-3 gap-y-1">
+              <button type="button" onclick="downloadICS('wedding')" class="text-[11px] text-theme-gold underline underline-offset-2 hover:text-theme-primary">
+                <span data-i18n="addToCalendar">Add to calendar</span>
+              </button>
+              <a href="https://maps.google.com/?q=Maharaja+Agrasen,+Loha+Mandi,+Agra" target="_blank" rel="noopener noreferrer" class="text-[11px] text-theme-muted underline underline-offset-2 hover:text-theme-gold">
+                <span data-i18n="viewMap">Map</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         5. COUNTDOWN TIMER
+    =========================================== -->
+    <section id="countdown" class="py-14 px-6 text-center surface-card border-y reveal">
+      <h2 data-i18n="countdownTitle" class="font-script text-5xl text-theme-gold mb-1">The celebration begins</h2>
+      <div class="flex justify-center mb-8">
+        <svg viewBox="0 0 220 24" class="w-40 h-5 text-champagne">
+          <line x1="20" y1="12" x2="82" y2="12" stroke="currentColor" stroke-width="0.8" opacity="0.6" />
+          <line x1="138" y1="12" x2="200" y2="12" stroke="currentColor" stroke-width="0.8" opacity="0.6" />
+          <circle cx="110" cy="12" r="3.5" fill="#C5A059" />
+        </svg>
+      </div>
+
+      <div class="grid grid-cols-4 gap-2 max-w-sm mx-auto mb-5">
+        <div class="flex flex-col">
+          <span id="cdDays" class="font-serif text-4xl font-semibold text-theme-primary tabular-nums">00</span>
+          <span data-i18n="cdDaysLabel" class="text-[10px] tracking-[0.2em] uppercase text-theme-gold mt-1">Days</span>
+        </div>
+        <div class="flex flex-col border-l border-champagne/25">
+          <span id="cdHours" class="font-serif text-4xl font-semibold text-theme-primary tabular-nums">00</span>
+          <span data-i18n="cdHoursLabel" class="text-[10px] tracking-[0.2em] uppercase text-theme-gold mt-1">Hours</span>
+        </div>
+        <div class="flex flex-col border-l border-champagne/25">
+          <span id="cdMinutes" class="font-serif text-4xl font-semibold text-theme-primary tabular-nums">00</span>
+          <span data-i18n="cdMinutesLabel" class="text-[10px] tracking-[0.2em] uppercase text-theme-gold mt-1">Minutes</span>
+        </div>
+        <div class="flex flex-col border-l border-champagne/25">
+          <span id="cdSeconds" class="font-serif text-4xl font-semibold text-theme-primary tabular-nums">00</span>
+          <span data-i18n="cdSecondsLabel" class="text-[10px] tracking-[0.2em] uppercase text-theme-gold mt-1">Seconds</span>
+        </div>
+      </div>
+
+      <p data-i18n="countdownSubtitle" class="font-serif italic text-base text-theme-muted">
+        until the Haldi, on Monday, 1 February
+      </p>
+    </section>
+
+    <!-- ==========================================
+         6. DRESS CODE
+    =========================================== -->
+    <section id="dress-code" class="py-14 px-6 reveal">
+      <div class="text-center mb-8">
+        <h2 data-i18n="dressTitle" class="font-script text-5xl text-theme-gold mb-1">Dress code</h2>
+        <p data-i18n="dressSubtitle" class="font-serif italic text-base text-theme-muted">
+          A colour for each function, if you'd like a hint.
+        </p>
+      </div>
+
+      <!-- Editorial Indian Attire Lineup Illustration -->
+      <div class="mb-6 rounded-2xl surface-card border p-3 overflow-hidden">
+        <svg viewBox="0 0 380 120" class="w-full h-auto" role="img" aria-label="Traditional Indian wedding attire illustration">
+          <g transform="translate(38, 12)">
+            <circle cx="22" cy="14" r="7" fill="#C89D7C" />
+            <path d="M10 24 Q22 20 34 24 L40 96 L4 96 Z" fill="#E3BC4B" />
+            <path d="M22 22 L38 96 L14 96 Z" fill="#D4A32A" opacity="0.75" />
+          </g>
+          <g transform="translate(105, 8)">
+            <circle cx="24" cy="14" r="7.5" fill="#C89D7C" />
+            <path d="M15 11 Q24 4 33 11 Z" fill="#D4AF6A" />
+            <rect x="11" y="24" width="26" height="76" rx="4" fill="#EFE8D8" stroke="#C5A059" stroke-width="1" />
+          </g>
+          <g transform="translate(166, 10)">
+            <circle cx="24" cy="14" r="7" fill="#C89D7C" />
+            <path d="M12 24 Q24 20 36 24 L44 98 L4 98 Z" fill="#8E323B" />
+            <path d="M14 20 Q24 14 36 24 L42 96 L28 96 Z" fill="#B54952" opacity="0.78" />
+          </g>
+          <g transform="translate(232, 8)">
+            <circle cx="24" cy="14" r="7.5" fill="#C89D7C" />
+            <path d="M15 11 Q24 4 33 11 Z" fill="#7E92A8" />
+            <rect x="11" y="24" width="26" height="76" rx="4" fill="#465569" />
+          </g>
+          <g transform="translate(296, 12)">
+            <circle cx="22" cy="14" r="7" fill="#C89D7C" />
+            <path d="M10 24 Q22 20 34 24 L40 96 L4 96 Z" fill="#7D9174" />
+            <path d="M22 22 L38 96 L14 96 Z" fill="#C98A8E" opacity="0.7" />
+          </g>
+        </svg>
+      </div>
+
+      <div class="space-y-4">
+        <div class="surface-card border rounded-2xl p-4 flex items-center justify-between gap-3 shadow-sm">
+          <div>
+            <h4 class="font-serif text-lg font-semibold text-theme-primary flex items-center gap-2">
+              <span data-i18n="haldiTitle">Haldi</span>
+              <span class="font-hindi text-xs font-normal text-theme-gold">हल्दी</span>
+            </h4>
+            <p class="text-xs text-theme-muted mt-0.5">Yellow and white, clothes you don't mind staining</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="w-6 h-6 rounded-full border border-champagne/40" style="background-color:#E5C158;" title="Yellow"></span>
+            <span class="w-6 h-6 rounded-full border border-champagne/40" style="background-color:#F7F3E8;" title="Ivory"></span>
+            <span class="w-6 h-6 rounded-full border border-champagne/40" style="background-color:#9EAA86;" title="Sage"></span>
+          </div>
+        </div>
+
+        <div class="surface-card border rounded-2xl p-4 flex items-center justify-between gap-3 shadow-sm">
+          <div>
+            <h4 class="font-serif text-lg font-semibold text-theme-primary flex items-center gap-2">
+              <span data-i18n="laganTitle">Lagan</span>
+              <span class="font-hindi text-xs font-normal text-theme-gold">लगन</span>
+            </h4>
+            <p class="text-xs text-theme-muted mt-0.5">Festive ethnic wear in pastels or jewel tones</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="w-6 h-6 rounded-full border border-champagne/40" style="background-color:#E5B7B3;" title="Blush"></span>
+            <span class="w-6 h-6 rounded-full border border-champagne/40" style="background-color:#EAC29E;" title="Peach"></span>
+            <span class="w-6 h-6 rounded-full border border-champagne/40" style="background-color:#D4AF6A;" title="Gold"></span>
+          </div>
+        </div>
+
+        <div class="surface-card border rounded-2xl p-4 flex items-center justify-between gap-3 shadow-sm">
+          <div>
+            <h4 class="font-serif text-lg font-semibold text-theme-primary flex items-center gap-2">
+              <span data-i18n="weddingTitle">Wedding</span>
+              <span class="font-hindi text-xs font-normal text-theme-gold">विवाह</span>
+            </h4>
+            <p class="text-xs text-theme-muted mt-0.5">Traditional Indian, in any colour you love</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="w-6 h-6 rounded-full border border-champagne/40" style="background-color:#7D2933;" title="Maroon"></span>
+            <span class="w-6 h-6 rounded-full border border-champagne/40" style="background-color:#D4AF6A;" title="Gold"></span>
+            <span class="w-6 h-6 rounded-full border border-champagne/40" style="background-color:#2D5A47;" title="Emerald"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         7. RSVP VIA WHATSAPP
+    =========================================== -->
+    <section id="rsvp" class="py-14 px-6 surface-card border-t reveal">
+      <div class="text-center mb-8">
+        <h2 data-i18n="rsvpTitle" class="font-script text-5xl text-theme-gold mb-1">Will you join us?</h2>
+        <div class="flex justify-center">
+          <svg viewBox="0 0 220 24" class="w-40 h-5 text-champagne">
+            <line x1="20" y1="12" x2="82" y2="12" stroke="currentColor" stroke-width="0.8" opacity="0.6" />
+            <line x1="138" y1="12" x2="200" y2="12" stroke="currentColor" stroke-width="0.8" opacity="0.6" />
+            <circle cx="110" cy="12" r="3.5" fill="#C5A059" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="mb-6">
+        <label for="guestName" data-i18n="yourNameLabel" class="block text-[11px] tracking-[0.2em] uppercase text-theme-muted font-semibold mb-2">
+          Your Name
+        </label>
+        <input
+          id="guestName"
+          type="text"
+          placeholder="e.g. Shreya Sharma"
+          class="w-full px-4 py-3 rounded-xl surface-alt border text-theme-primary placeholder:opacity-45 focus:outline-none focus:border-champagne transition-colors font-serif text-base"
+        />
+      </div>
+
+      <div class="space-y-3 mb-7">
+        <div class="flex items-center justify-between surface-alt border rounded-xl px-4 py-3">
+          <div>
+            <p data-i18n="haldiTitle" class="font-serif font-semibold text-theme-primary text-base leading-tight">Haldi</p>
+            <p class="text-[11px] text-theme-muted">Mon, 1 Feb</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <button type="button" onclick="updateCount('haldi', -1)" class="w-8 h-8 rounded-full border border-champagne/50 text-theme-gold flex items-center justify-center hover:bg-champagne hover:text-obsidian transition-colors">−</button>
+            <span id="count-haldi" class="w-5 text-center font-serif font-semibold text-lg text-theme-primary">1</span>
+            <button type="button" onclick="updateCount('haldi', 1)" class="w-8 h-8 rounded-full border border-champagne/50 text-theme-gold flex items-center justify-center hover:bg-champagne hover:text-obsidian transition-colors">+</button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between surface-alt border rounded-xl px-4 py-3">
+          <div>
+            <p data-i18n="laganTitle" class="font-serif font-semibold text-theme-primary text-base leading-tight">Lagan</p>
+            <p class="text-[11px] text-theme-muted">Tue, 2 Feb</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <button type="button" onclick="updateCount('lagan', -1)" class="w-8 h-8 rounded-full border border-champagne/50 text-theme-gold flex items-center justify-center hover:bg-champagne hover:text-obsidian transition-colors">−</button>
+            <span id="count-lagan" class="w-5 text-center font-serif font-semibold text-lg text-theme-primary">1</span>
+            <button type="button" onclick="updateCount('lagan', 1)" class="w-8 h-8 rounded-full border border-champagne/50 text-theme-gold flex items-center justify-center hover:bg-champagne hover:text-obsidian transition-colors">+</button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between surface-alt border rounded-xl px-4 py-3">
+          <div>
+            <p data-i18n="weddingTitle" class="font-serif font-semibold text-theme-primary text-base leading-tight">Wedding</p>
+            <p class="text-[11px] text-theme-muted">Thu, 4 Feb</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <button type="button" onclick="updateCount('wedding', -1)" class="w-8 h-8 rounded-full border border-champagne/50 text-theme-gold flex items-center justify-center hover:bg-champagne hover:text-obsidian transition-colors">−</button>
+            <span id="count-wedding" class="w-5 text-center font-serif font-semibold text-lg text-theme-primary">1</span>
+            <button type="button" onclick="updateCount('wedding', 1)" class="w-8 h-8 rounded-full border border-champagne/50 text-theme-gold flex items-center justify-center hover:bg-champagne hover:text-obsidian transition-colors">+</button>
+          </div>
+        </div>
+      </div>
+
+      <p id="rsvpNotice" class="hidden text-center text-xs text-[#E07A82] mb-3 font-medium">
+        Please enter your name before sending your RSVP.
+      </p>
+
+      <button
+        type="button"
+        onclick="sendWhatsAppRSVP()"
+        class="w-full py-3.5 px-6 rounded-full bg-champagne text-obsidian text-xs tracking-[0.2em] uppercase font-semibold shadow-md hover:bg-gold-light transition-all duration-300 flex items-center justify-center gap-2.5 active:scale-[0.98]"
+      >
+        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+          <path d="M20.52 3.48A11.87 11.87 0 0012.06 0C5.46 0 .1 5.36.1 11.96c0 2.11.55 4.17 1.6 5.99L0 24l6.23-1.63a11.92 11.92 0 005.83 1.5h.01c6.6 0 11.96-5.36 11.96-11.96 0-3.2-1.25-6.2-3.51-8.43zM12.07 21.85h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.7.97.99-3.6-.24-.37a9.86 9.86 0 01-1.51-5.29c0-5.45 4.44-9.89 9.89-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 012.89 6.99c0 5.45-4.44 9.88-9.91 9.88zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z" />
+        </svg>
+        <span data-i18n="sendWhatsapp">Send on WhatsApp</span>
+      </button>
+
+      <p data-i18n="whatsappNote" class="text-center font-serif italic text-xs text-theme-muted mt-3">
+        This opens WhatsApp with your reply written out. Nothing is sent until you press send.
+      </p>
+    </section>
+
+    <!-- ==========================================
+         8. FOOTER
+    =========================================== -->
+    <footer class="py-12 px-6 text-center paper-texture">
+      <div class="flex justify-center mb-6">
+        <svg viewBox="0 0 220 24" class="w-44 h-6 text-champagne">
+          <line x1="15" y1="12" x2="80" y2="12" stroke="currentColor" stroke-width="0.8" opacity="0.6" />
+          <line x1="140" y1="12" x2="205" y2="12" stroke="currentColor" stroke-width="0.8" opacity="0.6" />
+          <path d="M90 12 Q100 3 110 12 Q120 21 130 12" fill="none" stroke="currentColor" stroke-width="1" />
+          <circle cx="110" cy="12" r="4" fill="#C5A059" />
+          <circle cx="110" cy="12" r="1.7" fill="#F5EFE6" />
+        </svg>
+      </div>
+
+      <div class="w-16 h-16 mx-auto rounded-full border-2 border-[#7E92A8] flex items-center justify-center mb-4 surface-card shadow-sm">
+        <div class="w-[54px] h-[54px] rounded-full border border-champagne/50 flex items-center justify-center">
+          <span class="font-serif text-2xl tracking-tight text-theme-gold font-semibold select-none">TM</span>
+        </div>
+      </div>
+
+      <p class="font-script text-4xl text-theme-gold mb-1">Twinkle &amp; Mayank</p>
+      <p class="text-[10px] tracking-[0.22em] uppercase text-theme-muted mt-2">
+        Agra &bull; February 2027
+      </p>
+    </footer>
+
+  </main>
+
+  <script>
+    // ==========================================
+    // 0. THEME TOGGLE (DARK DEFAULT / LIGHT)
+    // ==========================================
+    const themeBtn = document.getElementById('themeToggleBtn');
+    const sunIcon = document.getElementById('sunIcon');
+    const moonIcon = document.getElementById('moonIcon');
+
+    function syncThemeIcons() {
+      const isLight = document.documentElement.classList.contains('light-theme');
+      sunIcon.classList.toggle('hidden', isLight);
+      moonIcon.classList.toggle('hidden', !isLight);
+    }
+
+    themeBtn.addEventListener('click', () => {
+      document.documentElement.classList.toggle('light-theme');
+      document.documentElement.classList.toggle('dark');
+      syncThemeIcons();
+    });
+    syncThemeIcons();
+
+    // ==========================================
+    // 1. LANGUAGE TOGGLE (EN / HI)
+    // ==========================================
+    const translations = {
+      en: {
+        heroWelcome: 'Welcome to the wedding of',
+        scrollDown: 'Scroll down',
+        dateTitle: 'The Date',
+        scratchHint: 'Scratch to reveal the date',
+        labelDay: 'Day',
+        labelMonth: 'Month',
+        labelYear: 'Year',
+        revealAll: 'Reveal all',
+        weddingDateSummary: 'Thursday, from 8:00 pm onwards',
+        addToCalendar: 'Add to calendar',
+        viewMap: 'Map',
+        inviteLine: 'Together with our families, we invite you to our wedding',
+        withWord: 'with',
+        inviteDate: 'Thursday, 4 February 2027',
+        celebrationsTitle: 'The celebrations',
+        haldiTitle: 'Haldi',
+        laganTitle: 'Lagan',
+        weddingTitle: 'Wedding',
+        countdownTitle: 'The celebration begins',
+        cdDaysLabel: 'Days',
+        cdHoursLabel: 'Hours',
+        cdMinutesLabel: 'Minutes',
+        cdSecondsLabel: 'Seconds',
+        countdownSubtitle: 'until the Haldi, on Monday, 1 February',
+        dressTitle: 'Dress code',
+        dressSubtitle: "A colour for each function, if you'd like a hint.",
+        rsvpTitle: 'Will you join us?',
+        yourNameLabel: 'Your Name',
+        sendWhatsapp: 'Send on WhatsApp',
+        whatsappNote: 'This opens WhatsApp with your reply written out. Nothing is sent until you press send.',
+      },
+      hi: {
+        heroWelcome: 'हमारे विवाह समारोह में आपका स्वागत है',
+        scrollDown: 'नीचे स्क्रॉल करें',
+        dateTitle: 'शुभ तिथि',
+        scratchHint: 'तिथि देखने के लिए खुरचें',
+        labelDay: 'दिन',
+        labelMonth: 'माह',
+        labelYear: 'वर्ष',
+        revealAll: 'सभी दिखाएं',
+        weddingDateSummary: 'गुरुवार, रात्रि 8:00 बजे से',
+        addToCalendar: 'कैलेंडर में जोड़ें',
+        viewMap: 'नक्शा',
+        inviteLine: 'हमारे परिवारों के साथ, हम आपको हमारे विवाह में आमंत्रित करते हैं',
+        withWord: 'संग',
+        inviteDate: 'गुरुवार, 4 फ़रवरी 2027',
+        celebrationsTitle: 'मांगलिक कार्यक्रम',
+        haldiTitle: 'हल्दी',
+        laganTitle: 'लगन',
+        weddingTitle: 'विवाह',
+        countdownTitle: 'उत्सव का शुभारंभ',
+        cdDaysLabel: 'दिन',
+        cdHoursLabel: 'घंटे',
+        cdMinutesLabel: 'मिनट',
+        cdSecondsLabel: 'सेकंड',
+        countdownSubtitle: 'सोमवार, 1 फ़रवरी को हल्दी समारोह तक',
+        dressTitle: 'पोशाक सुझाव',
+        dressSubtitle: 'प्रत्येक कार्यक्रम के लिए रंगों का एक छोटा सा सुझाव।',
+        rsvpTitle: 'क्या आप पधारेंगे?',
+        yourNameLabel: 'आपका नाम',
+        sendWhatsapp: 'व्हाट्सएप पर भेजें',
+        whatsappNote: 'यह आपका उत्तर लिखकर व्हाट्सएप खोलेगा। आपके भेजे बिना कुछ भी भेजा नहीं जाएगा।',
+      },
+    };
+
+    let currentLang = 'en';
+    const langToggleBtn = document.getElementById('langToggleBtn');
+
+    langToggleBtn.addEventListener('click', () => {
+      currentLang = currentLang === 'en' ? 'hi' : 'en';
+      langToggleBtn.textContent = currentLang === 'en' ? 'हिं' : 'EN';
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[currentLang][key]) {
+          el.textContent = translations[currentLang][key];
+        }
+      });
+    });
+
+    // ==========================================
+    // 2. AMBIENT TANPURA / CHIME (WEB AUDIO API)
+    // ==========================================
+    let audioCtx = null;
+    let isPlaying = false;
+    let droneGain = null;
+    const musicBtn = document.getElementById('musicToggleBtn');
+
+    function startAmbientAudio() {
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContext) return;
+      if (!audioCtx) {
+        audioCtx = new AudioContext();
+        droneGain = audioCtx.createGain();
+        droneGain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+        droneGain.connect(audioCtx.destination);
+
+        const freqs = [130.81, 196.0, 261.63];
+        freqs.forEach((f, idx) => {
+          const osc = audioCtx.createOscillator();
+          osc.type = idx === 0 ? 'sine' : 'triangle';
+          osc.frequency.setValueAtTime(f, audioCtx.currentTime);
+
+          const filter = audioCtx.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(420, audioCtx.currentTime);
+
+          const partialGain = audioCtx.createGain();
+          partialGain.gain.setValueAtTime(idx === 0 ? 0.14 : 0.04, audioCtx.currentTime);
+
+          osc.connect(filter);
+          filter.connect(partialGain);
+          partialGain.connect(droneGain);
+          osc.start();
+        });
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      droneGain.gain.exponentialRampToValueAtTime(0.28, audioCtx.currentTime + 1.2);
+      isPlaying = true;
+      musicBtn.classList.remove('paused');
+      musicBtn.classList.add('playing');
+    }
+
+    function stopAmbientAudio() {
+      if (audioCtx && droneGain) {
+        droneGain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.6);
+      }
+      isPlaying = false;
+      musicBtn.classList.remove('playing');
+      musicBtn.classList.add('paused');
+    }
+
+    musicBtn.addEventListener('click', () => {
+      if (isPlaying) {
+        stopAmbientAudio();
+      } else {
+        startAmbientAudio();
+      }
+    });
+
+    // ==========================================
+    // 3. SCRATCH-TO-REVEAL CANVAS CARDS
+    // ==========================================
+    const scratchCanvases = document.querySelectorAll('.scratch-canvas');
+
+    function initScratchCanvas(canvas) {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+      canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+
+      const grad = ctx.createLinearGradient(0, 0, rect.width, rect.height);
+      grad.addColorStop(0, '#B5924C');
+      grad.addColorStop(0.35, '#DFC07E');
+      grad.addColorStop(0.65, '#9A7838');
+      grad.addColorStop(1, '#C8A560');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, rect.width, rect.height);
+
+      for (let i = 0; i < 45; i++) {
+        ctx.fillStyle = i % 2 === 0 ? 'rgba(255,248,225,0.26)' : 'rgba(60,42,15,0.24)';
+        ctx.beginPath();
+        ctx.arc(Math.random() * rect.width, Math.random() * rect.height, Math.random() * 1.8 + 0.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.strokeStyle = 'rgba(255,248,225,0.55)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(rect.width / 2, rect.height / 2 - 10);
+      ctx.lineTo(rect.width / 2 + 8, rect.height / 2);
+      ctx.lineTo(rect.width / 2, rect.height / 2 + 10);
+      ctx.lineTo(rect.width / 2 - 8, rect.height / 2);
+      ctx.closePath();
+      ctx.stroke();
+
+      let isDrawing = false;
+
+      const getPos = (e) => {
+        const bounds = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+          x: clientX - bounds.left,
+          y: clientY - bounds.top,
+        };
+      };
+
+      const scratch = (e) => {
+        if (!isDrawing) return;
+        e.preventDefault();
+        const { x, y } = getPos(e);
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.beginPath();
+        ctx.arc(x, y, 20, 0, Math.PI * 2);
+        ctx.fill();
+      };
+
+      canvas.addEventListener('mousedown', (e) => { isDrawing = true; scratch(e); });
+      canvas.addEventListener('mousemove', scratch);
+      window.addEventListener('mouseup', () => { isDrawing = false; });
+
+      canvas.addEventListener('touchstart', (e) => { isDrawing = true; scratch(e); }, { passive: false });
+      canvas.addEventListener('touchmove', scratch, { passive: false });
+      window.addEventListener('touchend', () => { isDrawing = false; });
+    }
+
+    window.addEventListener('load', () => {
+      scratchCanvases.forEach(initScratchCanvas);
+    });
+
+    document.getElementById('revealAllBtn').addEventListener('click', () => {
+      scratchCanvases.forEach((canvas) => {
+        canvas.style.transition = 'opacity 0.6s ease';
+        canvas.style.opacity = '0';
+        setTimeout(() => { canvas.style.pointerEvents = 'none'; }, 600);
+      });
+    });
+
+    // ==========================================
+    // 4. ADD TO CALENDAR (.ICS DOWNLOAD)
+    // ==========================================
+    const eventsData = {
+      haldi: {
+        title: "Twinkle & Mayank's Haldi Ceremony",
+        start: '20270201T120000',
+        end: '20270201T150000',
+        location: 'Golf Garden, Agra',
+        description: 'Join us for the Haldi ceremony of Twinkle and Mayank.',
+      },
+      lagan: {
+        title: "Twinkle & Mayank's Lagan Ceremony",
+        start: '20270202T160000',
+        end: '20270202T190000',
+        location: 'Flat No. B106, GG Puram Colony, Kamla Nagar, Agra',
+        description: 'Join us for the Lagan ceremony of Twinkle and Mayank.',
+      },
+      wedding: {
+        title: "Twinkle & Mayank's Wedding",
+        start: '20270204T200000',
+        end: '20270205T020000',
+        location: 'Maharaja Agrasen, Loha Mandi, Agra',
+        description: 'Celebrate the wedding ceremony of Twinkle and Mayank.',
+      },
+    };
+
+    function downloadICS(eventKey) {
+      const ev = eventsData[eventKey];
+      if (!ev) return;
+      const icsContent = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Twinkle and Mayank//Wedding Invitation//EN',
+        'BEGIN:VEVENT',
+        `DTSTART;TZID=Asia/Kolkata:${ev.start}`,
+        `DTEND;TZID=Asia/Kolkata:${ev.end}`,
+        `SUMMARY:${ev.title}`,
+        `LOCATION:${ev.location}`,
+        `DESCRIPTION:${ev.description}`,
+        'END:VEVENT',
+        'END:VCALENDAR',
+      ].join('\r\n');
+
+      const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Twinkle-Mayank-${eventKey}.ics`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // ==========================================
+    // 5. LIVE COUNTDOWN TIMER (TO HALDI: 1 FEB 2027 12:00 IST)
+    // ==========================================
+    const targetDate = new Date('2027-02-01T12:00:00+05:30').getTime();
+
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = Math.max(0, targetDate - now);
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cdDays').textContent = String(days).padStart(2, '0');
+      document.getElementById('cdHours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cdMinutes').textContent = String(minutes).padStart(2, '0');
+      document.getElementById('cdSeconds').textContent = String(seconds).padStart(2, '0');
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // ==========================================
+    // 6. RSVP GUEST COUNTERS & WHATSAPP
+    // ==========================================
+    const counts = { haldi: 1, lagan: 1, wedding: 1 };
+
+    function updateCount(eventKey, delta) {
+      counts[eventKey] = Math.max(0, Math.min(20, counts[eventKey] + delta));
+      document.getElementById(`count-${eventKey}`).textContent = counts[eventKey];
+    }
+
+    function sendWhatsAppRSVP() {
+      const nameInput = document.getElementById('guestName');
+      const notice = document.getElementById('rsvpNotice');
+      const guestName = nameInput.value.trim();
+
+      if (!guestName) {
+        notice.classList.remove('hidden');
+        nameInput.focus();
+        return;
+      }
+      notice.classList.add('hidden');
+
+      const message = [
+        `Namaste! RSVP for Twinkle & Mayank's Wedding`,
+        `Guest Name: ${guestName}`,
+        ``,
+        `Attendance:`,
+        `• Haldi (Mon, 1 Feb): ${counts.haldi} guest(s)`,
+        `• Lagan (Tue, 2 Feb): ${counts.lagan} guest(s)`,
+        `• Wedding (Thu, 4 Feb): ${counts.wedding} guest(s)`,
+        ``,
+        `Looking forward to celebrating with you!`,
+      ].join('\n');
+
+      const encoded = encodeURIComponent(message);
+      window.open(`https://wa.me/?text=${encoded}`, '_blank', 'noopener,noreferrer');
+    }
+
+    // ==========================================
+    // 7. SMOOTH SCROLL REVEAL OBSERVER
+    // ==========================================
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+  </script>
+</body>
+</html>
